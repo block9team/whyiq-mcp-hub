@@ -14,6 +14,8 @@ export interface ProviderOAuthConfig {
   requiresShopDomain?: boolean;
   tokenAuthMethod?: "body" | "basic";
   verifyShopifyHmac?: boolean;
+  supportsDynamicRegistration?: boolean;
+  dcrRegistrationUrl?: string;
   tier: OAuthProviderTier;
   developerPortalUrl: string;
   setupNote: string;
@@ -33,20 +35,22 @@ export const OAUTH_PROVIDER_CONFIGS: Record<string, ProviderOAuthConfig> = {
     setupNote: "Create an OAuth app in Klaviyo Integrations -> Developers. Uses PKCE S256 and HTTP Basic token exchange.",
   },
   posthog: {
-    authUrl: "https://us.posthog.com/oauth/authorize",
-    tokenUrl: "https://us.posthog.com/oauth/token/",
+    authUrl: "https://eu.posthog.com/oauth/authorize/",
+    tokenUrl: "https://eu.posthog.com/oauth/token/",
     scopes: "insight:read query:read",
     clientIdEnv: "POSTHOG_CLIENT_ID",
     clientSecretEnv: "POSTHOG_CLIENT_SECRET",
     usePkce: true,
     tokenAuthMethod: "body",
+    supportsDynamicRegistration: true,
+    dcrRegistrationUrl: "https://eu.posthog.com/oauth/register/",
     tier: "instant",
-    developerPortalUrl: "https://us.posthog.com/settings/user-api-keys",
-    setupNote: "Register an OAuth application in PostHog Project/Account settings with PKCE S256 enabled.",
+    developerPortalUrl: "https://eu.posthog.com/settings/organization-oauth-apps",
+    setupNote: "Uses automatic RFC 7591 Dynamic Client Registration + PKCE S256 (zero manual app registration required). Set POSTHOG_OAUTH_HOST=https://us.posthog.com for US Cloud.",
   },
   bing: {
-    authUrl: "https://www.bing.com/webmasters/OAuth/authorize",
-    tokenUrl: "https://www.bing.com/webmasters/OAuth/token",
+    authUrl: "https://www.bing.com/webmasters/oauth/authorize",
+    tokenUrl: "https://www.bing.com/webmasters/oauth/token",
     scopes: "webmaster.read",
     clientIdEnv: "BING_CLIENT_ID",
     clientSecretEnv: "BING_CLIENT_SECRET",
